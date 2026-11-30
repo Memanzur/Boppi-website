@@ -7,7 +7,7 @@ const rules = [
     icon: FileSearch,
     title: "Your data stays yours",
     body:
-      "Scans run on your device and read your AI settings, not the contents of your files. Nothing is uploaded unless you choose to share it, and Boppi strips out known secret formats first. Preview any upload with --dry-run, and review exports before you share them.",
+      "Boppi reads AI tool settings, not the contents of your files. Nothing is uploaded unless you choose to share it, and Boppi strips out known secret formats first. Preview any upload with --dry-run, and review exports before you share them.",
   },
   {
     icon: ShieldQuestion,
@@ -34,7 +34,7 @@ const questions = [
   },
   {
     question: "How do I get started?",
-    answer: "Anyone can run the free scanner right now with npx @boppi/cli scan. No account needed. For your team, create a free workspace at app.boppi.io.",
+    answer: "Sign up at app.boppi.io/signup, or run the free scanner with npx @boppi/cli scan. No account is needed for the scanner. You can also open the demo or install the Chrome extension.",
   },
 ];
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Check, Copy, ArrowRight, FileSearch, GitBranch, LockKeyhole } from "lucide-react";
 import ScanTerminal from "@/components/ScanTerminal";
-import { SCAN_COMMAND, SCAN_VERSION } from "@/lib/links";
+import { LINKS, SCAN_COMMAND, SCAN_VERSION } from "@/lib/links";
 
 const CopyCommand = () => {
   const [copied, setCopied] = useState(false);
@@ -33,7 +33,7 @@ const CopyCommand = () => {
 };
 
 const proofs = [
-  { icon: LockKeyhole, text: "Runs on your machine. No account needed." },
+  { icon: LockKeyhole, text: "Cloud control plane. No account needed to start." },
   { icon: FileSearch, text: "Every finding shows its evidence." },
   { icon: GitBranch, text: "Open source. Nothing changes without your OK." },
 ];
@@ -54,15 +54,25 @@ const Hero = () => {
           </h1>
 
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8 max-w-xl">
-            Boppi shows you which AI agents, MCP servers, and tools are connected to your work,
-            what each one can reach, and where the risks are. Then it helps you fix them in one click.
+            Boppi is a cloud security control plane for AI coding-assistant access. It shows
+            which AI tools a team uses, including Claude, Cursor, and MCP servers, what each
+            one can reach, and where the risks are.
           </p>
 
           <p className="text-sm text-muted-foreground leading-relaxed mb-6 max-w-xl">
-            Start with the free scanner. One command, no account, results in seconds.
+            Sign up to test the app, or start with the free scanner. One command, no account, results in seconds.
           </p>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-4 mb-8">
+            <a
+              href={LINKS.signup}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-primary text-primary-foreground text-base font-semibold hover:bg-primary/90 transition-colors"
+            >
+              Sign up to test
+              <ArrowRight className="w-4 h-4" />
+            </a>
             <CopyCommand />
             <a
               href="/checkup"
@@ -90,12 +100,20 @@ const Hero = () => {
               );
             })}
           </ul>
+          <a
+            href={LINKS.extension}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex mt-5 text-sm font-semibold text-primary hover:underline"
+          >
+            Get the Chrome extension
+          </a>
         </div>
 
         <div className="min-w-0">
           <ScanTerminal />
           <p className="mt-4 text-xs text-muted-foreground text-center leading-relaxed">
-            Sample scan output. This animation doesn't scan your device.
+            Sample scan output. This animation uses example data.
           </p>
         </div>
       </div>

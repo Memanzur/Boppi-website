@@ -40,7 +40,7 @@ try {
     await frame.locator('#demo-fixes button').first().click();
     check(`${width}: simulated change produces a result`, (await frame.locator('#demo-result').innerText()).length > 0);
     check(`${width}: scenario survives simulation`, await frame.locator('#demo-title').innerText() === before);
-    check(`${width}: demo makes its no-scan claim visible`, (await frame.locator('.demo-note').innerText()).includes('Nothing on your device is scanned or changed'));
+    check(`${width}: demo makes its no-scan claim visible`, (await frame.locator('.demo-note').innerText()).includes('Nothing is scanned or changed'));
     check(`${width}: demo axe`, (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()).violations.length === 0);
     check(`${width}: demo has no page overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.screenshot({ path: path.join(out, `demo-${width}.png`) });
@@ -50,7 +50,7 @@ try {
     await page.getByRole('button', { name: 'Copy checkup command' }).click();
     check(`${width}: copies the real public scanner command`, await page.evaluate(() => navigator.clipboard.readText()) === 'npx @boppi/cli scan');
     const body = await page.locator('main').innerText();
-    check(`${width}: public/candidate and upload boundaries explicit`, body.includes('does not install that candidate') && body.includes('does not start MCP servers') && body.includes('Cloud sync is a separate choice'));
+    check(`${width}: public/candidate and upload boundaries explicit`, body.includes('@boppi/cli 0.5.0') && body.includes('does not start MCP servers') && body.includes('Cloud sync is a separate choice'));
     await page.getByText('No results, errors, or missing integrations?', { exact: true }).click();
     check(`${width}: recovery and unsupported scope are inspectable`, await page.getByText('No supported configuration found means there was nothing Boppi could inspect.', { exact: false }).isVisible());
     check(`${width}: checkup axe`, (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()).violations.length === 0);

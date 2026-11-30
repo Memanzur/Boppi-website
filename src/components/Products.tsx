@@ -5,14 +5,14 @@ const products = [
   {
     phase: "Discover",
     title: "Boppi Agent",
-    body: "Runs on your device. Finds AI agents, MCP servers, and tools, maps what they can reach, and applies the fixes you approve.",
+    body: "Finds which AI tools a team uses, including Claude, Cursor, and MCP servers, maps what each can reach, and applies the fixes you approve.",
     icon: ShieldCheck,
     tone: "bg-primary/15 text-primary border-primary/30",
   },
   {
     phase: "Organize",
     title: "Boppi Cloud",
-    body: "One dashboard for every device, team, and finding, with organizations, roles, and audit history built in.",
+    body: "One dashboard for every team and finding, with organizations, roles, and audit history built in.",
     icon: Network,
     tone: "bg-secondary/15 text-secondary border-secondary/30",
   },
@@ -41,7 +41,7 @@ const Products = () => {
           <p className="section-kicker">The Boppi platform</p>
           <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.04em]">Four parts. One platform.</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Each part is useful on its own. Together, they cover AI access from your laptop to your whole company.
+            Each part is useful on its own. Together, they cover AI access for one person or a whole company.
           </p>
         </div>
         <div className="relative grid grid-cols-1 md:grid-cols-4 gap-4">
