@@ -8,12 +8,12 @@ const capabilities = [
   {
     icon: KeyRound,
     title: "You choose what to share",
-    description: "Scans run on each device. You decide what gets sent to your team workspace, and you can withdraw or erase it at any time.",
+    description: "You decide what gets sent to your team workspace, and you can withdraw or erase it at any time.",
   },
   {
     icon: Network,
     title: "Everything in one place",
-    description: "See every device's AI connections, findings, and access in one dashboard, with how recent each scan is.",
+    description: "See the team's AI connections, findings, and access in one dashboard, with how recent each scan is.",
   },
   {
     icon: RefreshCw,
@@ -140,7 +140,7 @@ const Platform = () => {
           <h3 className="text-2xl font-semibold mb-3">Try it with sample data.</h3>
           <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl">
             Explore example connections, open a finding, and preview a fix. The demo uses
-            made-up data, so nothing on your device is scanned or changed.
+            made-up data, so nothing is scanned or changed.
           </p>
           <a className="inline-block mt-4 text-primary underline" href="/demo">Explore the demo →</a>
         </Card>

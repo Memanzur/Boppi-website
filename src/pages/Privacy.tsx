@@ -30,11 +30,13 @@ export default function Privacy() {
             <section>
               <H2>1. What Boppi is</H2>
               <P>
-                Boppi is an AI security and access-control platform. The public Agent scanner
-                (npm package "@boppi/cli", v0.5.0) analyzes supported AI and MCP configuration on your device.
-                Cloud centralizes submitted evidence; Control adds supported permission workflows;
-                Intelligence develops evidence-based improvements. The wider platform is in development.
-                This draft describes the website, public scanner, and unpublished workflows separately.
+                Boppi is a cloud security control plane for AI coding-assistant access. It shows
+                which AI tools a team uses, including Claude, Cursor, and MCP servers, and what each
+                can reach. The public scanner (npm package "@boppi/cli", v0.5.0) reads supported AI
+                and MCP configuration. Cloud centralizes submitted evidence; Control adds supported
+                permission workflows; Intelligence develops evidence-based improvements. The wider
+                platform is in development. This draft describes the website, public scanner, and
+                related workflows separately.
               </P>
             </section>
 
@@ -43,7 +45,7 @@ export default function Privacy() {
               <P>
                 The scan, verify, history, and report commands make no network calls. They read the MCP
                 configuration files for Claude Desktop, Claude Code, and Cursor, analyze them in memory,
-                and write output to your machine. None of them sends anything to Boppi or to anyone
+                and write a report you can review. None of them sends anything to Boppi or to anyone
                 else.
               </P>
               <P>
@@ -51,7 +53,7 @@ export default function Privacy() {
                 sanitized inventory of a single scan (agent, server, capability, and permission records,
                 plus fingerprinted paths and redacted configuration metadata) to the workspace you
                 name with --url, over HTTPS, authenticated by the collector token you generated in that
-                workspace. In the unpublished 0.4.0 candidate, a separately approved discover command can start one MCP server and contact it; ordinary scans never run that discovery. Package installation can contact the npm registry.
+                workspace. Ordinary scans do not start MCP servers or contact them. Package installation can contact the npm registry.
               </P>
               <UL
                 items={[
@@ -59,7 +61,7 @@ export default function Privacy() {
                   "Recognized absolute filesystem paths are fingerprinted before export. This is tested against known shapes, not a guarantee that arbitrary configuration text can never contain private information.",
                   "Some entries that appear to contain secrets are refused. Detection and redaction cover recognized patterns; they cannot establish that all arbitrary configuration text is safe to share.",
                   "Every file read during a run is listed at the end of the output.",
-                  "boppi history keeps a sanitized record of past scans on your machine only.",
+                  "boppi history keeps a sanitized record of past scans until you choose to share it.",
                 ]}
               />
             </section>
@@ -73,15 +75,15 @@ export default function Privacy() {
                 items={[
                   "Your email address and a password hash, to sign you in.",
                   "Your organization name and the role of each member.",
-                  "Scan inventories that you push from one of your machines with npx @boppi/cli push, using a token your organization created. These contain agent names, server names, inferred capabilities and permissions, redacted configuration metadata and path fingerprints. They do not intentionally include prompt contents, runtime events or remediation backups.",
+                  "Scan inventories that you send with npx @boppi/cli push, using a token your organization created. These contain agent names, server names, inferred capabilities and permissions, redacted configuration metadata and path fingerprints. They do not intentionally include prompt contents, runtime events or remediation backups.",
                   "Workspace audit records for supported actions.",
-                  "In the unpublished 0.4.0 implementation only: corrections and review notes your team writes on the Intelligence page, including free-text reasons. Review provenance, separate contribution consent, withdrawal, and erasure workflows are implemented; hosted rollout is pending.",
-                  "In the unpublished 0.4.0 implementation only, if you turn on activity sync for a collector: activity events sent with boppi events push. These carry the event type, server, tool, outcome and duration, plus keyed digests. They do not include tool arguments, prompts or file contents.",
-                  "In the unpublished 0.4.0 implementation only, if you pair a device with boppi connect: the fixes that device offers (described by hashes, path fingerprints, server names and capability names), the proposals your team approves or declines, and the state the device reports back (previewed, applied, verified, rolled back). The connector is designed to keep raw file paths, configuration contents, and backups on the device; identifiers and recognized redacted metadata still cross the boundary.",
+                  "Corrections and review notes your team writes on the Intelligence page, including free-text reasons, when that workflow is enabled. Review provenance, separate contribution consent, withdrawal, and erasure workflows are implemented; hosted rollout is pending.",
+                  "If you turn on activity sync for a collector: activity events sent with boppi events push. These carry the event type, server, tool, outcome and duration, plus keyed digests. They do not include tool arguments, prompts or file contents.",
+                  "If you pair a collector with boppi connect: the fixes that collector offers (described by hashes, path fingerprints, server names and capability names), the proposals your team approves or declines, and the state the collector reports back (previewed, applied, verified, rolled back). The connector is designed to keep raw file paths, configuration contents, and backups with the collector; identifiers and recognized redacted metadata still cross the boundary.",
                 ]}
               />
               <P>
-                Cloud uses Supabase with row-level security for organization isolation, exercised by automated database tests. This is not an independent certification of the hosted service. Collector tokens are stored hashed; the development workflows support rotation, revocation, and organization deletion. The unpublished 0.4.0 cloud workflow adds versioned sync consent, withdrawal that revokes tokens, and separately confirmed erasure of a collector’s uploaded inventory and snapshots. Those controls are tested; deployment is still gated. Do not assume the older hosted beta has those screens. Use on-device analysis or a dry-run preview until a compatible cloud release is confirmed.
+                Cloud uses Supabase with row-level security for organization isolation, exercised by automated database tests. This is not an independent certification of the hosted service. Collector tokens are stored hashed; the development workflows support rotation, revocation, and organization deletion. The cloud workflow adds versioned sync consent, withdrawal that revokes tokens, and separately confirmed erasure of a collector’s uploaded inventory and snapshots. Those controls are tested; deployment is still gated. Do not assume the older hosted beta has those screens. Use a dry-run preview until a compatible cloud release is confirmed.
               </P>
             </section>
 
@@ -99,7 +101,7 @@ export default function Privacy() {
                 items={[
                   "We do not sell or rent personal data.",
                   "The Intelligence prototype uses reviewed evidence and separate contribution consent. Production learning is not activated.",
-                  "The public scanner uploads inventory only through explicit push. The unpublished candidate has separate activity-sync and pairing flows. Review metadata before sending it; redaction is not a guarantee that arbitrary text contains no private information.",
+                  "The public scanner uploads inventory only through explicit push. Separate activity-sync and pairing flows can send more. Review metadata before sending it; redaction is not a guarantee that arbitrary text contains no private information.",
                   "We share customer data with the hosting providers named above, or when the law requires it.",
                 ]}
               />

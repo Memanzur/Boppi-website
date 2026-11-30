@@ -65,7 +65,10 @@ const Footer = () => {
           <div>
             <h2 className="font-semibold mb-4">Product</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
-                            <li><a href="/#paths" className="hover:text-primary transition-colors">Risk model</a></li>
+                            <li><a href={LINKS.extension} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Chrome extension</a></li>
+              <li><a href={LINKS.signup} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Sign up</a></li>
+              <li><a href={LINKS.app} className="hover:text-primary transition-colors">Sign in</a></li>
+              <li><a href="/#paths" className="hover:text-primary transition-colors">Risk model</a></li>
               <li><a href="/#features" className="hover:text-primary transition-colors">What it tells you</a></li>
               <li><a href="/#how-it-works" className="hover:text-primary transition-colors">How it works</a></li>
               <li><a href="/#platform" className="hover:text-primary transition-colors">Platform</a></li>
@@ -100,7 +103,7 @@ const Footer = () => {
           </div>
           <div className="flex items-center gap-2">
             <Shield className="w-4 h-4 text-success" />
-            <span>Scans run on your device · Sharing is optional</span>
+            <span>Cloud control plane · Sharing is optional</span>
           </div>
         </div>
       </div>

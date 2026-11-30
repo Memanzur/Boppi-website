@@ -11,11 +11,11 @@ const scannerFeatures = [
   "Suggested fixes, ranked by how much risk they remove",
   "HTML and JSON reports with evidence for every finding",
   "CI checks with --config and --fail-on",
-  "Open source (Apache-2.0). No account, no telemetry. Scans stay on your machine unless you share them",
+  "Open source (Apache-2.0). No account, no telemetry. Nothing is shared unless you choose to share it",
 ];
 
 const teamFeatures = [
-  "One dashboard for every device and finding",
+  "One dashboard for every team and finding",
   "Organizations, roles, and audit history",
   "One-click remediation with rollback",
   "Just-in-Time access with approvals and automatic expiration",

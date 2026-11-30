@@ -46,7 +46,7 @@ export default function Terms() {
                 items={[
                   "Give accurate information when you create an account or organization.",
                   "Keep your credentials and collector tokens confidential, and rotate a token if you think it leaked.",
-                  "Only push scans from machines you are authorized to scan.",
+                  "Only push scans you are authorized to share.",
                   "Do not attempt to access another organization's data or to disrupt the service.",
                 ]}
               />
@@ -57,8 +57,8 @@ export default function Terms() {
               <P>
                 Boppi reports potential exposure based on configuration. A reported path means the
                 configuration evidence suggests that chain may be possible; effective access has not been established. It does not mean an attack happened. A clean
-                scan means the scanner found no such chain in the files it could read, not that your
-                machine is secure. You are responsible for decisions you make based on a report.
+                scan means the scanner found no such chain in the files it could read, not that the
+                environment is secure. You are responsible for decisions you make based on a report.
               </P>
             </section>
 

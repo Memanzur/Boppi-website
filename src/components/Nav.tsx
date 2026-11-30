@@ -42,10 +42,20 @@ const Nav = () => (
           <span className="sr-only sm:not-sr-only">GitHub</span>
         </a>
         <a
-          href={LINKS.app}
+          href={LINKS.extension}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden sm:inline text-xs sm:text-sm text-muted-foreground hover:text-primary transition-colors"
+        >
+          Chrome extension
+        </a>
+        <a
+          href={LINKS.signup}
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors"
         >
-          Sign in <ArrowUpRight className="w-3.5 h-3.5" />
+          Sign up <ArrowUpRight className="w-3.5 h-3.5" />
         </a>
       </div>
     </div>

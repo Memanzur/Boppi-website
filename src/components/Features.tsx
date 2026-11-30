@@ -7,7 +7,7 @@ const features = [
     icon: ListTree,
     title: "Find your AI connections",
     description:
-      "Boppi discovers the AI agents, MCP servers, and tools on your machine, plus the files, keys, and services they connect to.",
+      "Boppi discovers the AI agents, MCP servers, and tools a team uses, including Claude and Cursor, plus the files, keys, and services they can reach.",
     category: "Discover",
   },
   {

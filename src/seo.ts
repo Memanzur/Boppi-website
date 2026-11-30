@@ -15,28 +15,28 @@ const pages: Record<string, PageSeo> = {
   "/": {
     title: "Boppi | AI agent security scanner for MCP servers",
     description:
-      "Boppi is an AI agent security scanner. Run an AI access audit of MCP server security on your machine, then fix risky permissions.",
+      "Boppi is a cloud security control plane for AI coding-assistant access. See which AI tools a team uses, including Claude, Cursor, and MCP servers, and what each can reach.",
     path: "/",
     index: true,
   },
   "/checkup": {
     title: "Boppi checkup | Free AI access audit",
     description:
-      "Free Boppi AI access audit on your machine. No account. Reads MCP server configuration locally and does not upload the scan.",
+      "Free Boppi AI access checkup. No account required. Use npx @boppi/cli scan, the demo, or sign up at app.boppi.io.",
     path: "/checkup",
     index: true,
   },
   "/demo": {
     title: "Boppi demo | Sample AI agent security scan",
     description:
-      "Boppi demo of an AI agent security scan. Fictional MCP servers and exposure paths only. Your device is not inspected or changed.",
+      "Boppi demo of an AI agent security scan. Fictional MCP servers and exposure paths only. Sample data, and nothing is changed.",
     path: "/demo",
     index: true,
   },
   "/privacy": {
     title: "Boppi privacy policy | What the scanner stores",
     description:
-      "Boppi privacy policy. The AI agent security scanner reads configuration on your device and sends nothing unless you push a sanitized inventory.",
+      "Boppi privacy policy for the cloud control plane and scanner. Inventory is sent only when you push it.",
     path: "/privacy",
     index: true,
   },
@@ -136,7 +136,7 @@ export function jsonLd() {
         "@id": `${ORIGIN}/#website`,
         name: "Boppi",
         url: `${ORIGIN}/`,
-        description: "Boppi scans and fixes risky AI agent access on developer machines.",
+        description: "Boppi is a cloud security control plane for AI coding-assistant access.",
         publisher: { "@id": `${ORIGIN}/#organization` },
       },
       {
@@ -146,7 +146,7 @@ export function jsonLd() {
         alternateName: "@boppi/cli",
         url: `${ORIGIN}/`,
         description:
-          "AI agent security scanner. Audits MCP server security and AI access on a developer machine with npx @boppi/cli scan. Tested on macOS. Windows and Linux paths are experimental.",
+          "Cloud security control plane and CLI for AI coding-assistant access. Shows which AI tools a team uses, including Claude, Cursor, and MCP servers, and what each can reach. Start with npx @boppi/cli scan.",
         applicationCategory: "SecurityApplication",
         operatingSystem: "macOS",
         softwareVersion: version,
