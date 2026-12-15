@@ -2,29 +2,29 @@ import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const steps = [
   {
-    title: "See the access",
+    title: "Connect GitHub",
     description:
-      "Boppi finds your AI agents, MCP servers, and tools, and lists what each one can reach.",
+      "Choose the repos you want Boppi to check. Everything runs in the cloud.",
   },
   {
-    title: "Understand the risk",
+    title: "Follow the check",
     description:
-      "It connects the dots between access and risk, and shows you what matters most first.",
+      "Watch live progress in your browser as Boppi checks your repos.",
   },
   {
-    title: "Control permissions",
+    title: "Start at the top",
     description:
-      "Restrict, grant, or revoke access with one approved click. Need access for a short time? Grant it Just-in-Time and it expires on its own.",
+      "Open the highest ranked risk. Turn on Simplify to see why it matters in everyday words.",
   },
   {
-    title: "Verify the change",
+    title: "Review a fix",
     description:
-      "Boppi rescans to confirm the change took effect. Changed your mind? Roll it back.",
+      "Preview the edit, then approve it to open a pull request in one click. Use “Fix all safe ones” to group eligible fixes.",
   },
   {
-    title: "Monitor access",
+    title: "Check before merging",
     description:
-      "Boppi watches for new connections and permission changes, so new risks don't slip by.",
+      "An advisory check flags new AI tools, MCP servers, or exposed keys in pull requests. You decide whether to merge.",
   },
 ];
 
@@ -35,10 +35,9 @@ const HowItWorks = () => {
       <div className="max-w-6xl mx-auto">
         <div ref={headerRef} className="reveal mb-14 max-w-2xl">
           <p className="section-kicker">How it works</p>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.04em] leading-[1.05] [text-wrap:balance]">From access to action.</h2>
+          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.04em] leading-[1.05] [text-wrap:balance]">From GitHub to your first fix.</h2>
           <p className="mt-4 text-xl text-muted-foreground">
-            See it, understand it, fix it, confirm it, and keep watching. Five steps,
-            plain answers at every one.
+            You review changes in the same place you review code.
           </p>
         </div>
 

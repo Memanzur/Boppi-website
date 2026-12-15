@@ -60,7 +60,7 @@ try {
     check(`${width}: workspace CTA opens hosted signup in a new tab`, await page.getByRole('link', { name: 'Create a workspace', exact: true }).evaluate(a => a.href === 'https://app.boppi.io/signup' && a.target === '_blank'));
     check(`${width}: sign in goes to the hosted app`, await page.getByRole('link', { name: /^Sign in/ }).getAttribute('href') === 'https://app.boppi.io');
     check(`${width}: hosted app links only point at sign in and signup`, (await page.locator('a[href^="https://app.boppi.io"]').evaluateAll(as => as.map(a => a.href))).every(h => h === 'https://app.boppi.io/' || h === 'https://app.boppi.io/signup'));
-    check(`${width}: free checkup CTA goes to instructions`, await page.getByRole('link', { name: 'Run a free checkup', exact: true }).getAttribute('href') === '/checkup');
+    check(`${width}: primary CTA opens beta signup`, await page.getByRole('link', { name: 'Join the beta', exact: true }).getAttribute('href') === 'https://beta.boppi.io');
     for (const route of ['/', '/checkup', '/demo', '/privacy', '/terms']) {
       await page.goto(base + route);
       const audit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
@@ -78,7 +78,7 @@ try {
     await page.goto(base + '/');
     const faq = page.getByText('Does Boppi see what my AI actually did?', { exact: true });
     await faq.click();
-    check(`${width}: activity FAQ opens and explains the evidence boundary`, await page.getByText('A scan starts from your settings and shows what your AI could access.', { exact: false }).isVisible());
+    check(`${width}: activity FAQ opens and explains the evidence boundary`, await page.getByText('Repo settings show what an AI tool could reach.', { exact: false }).isVisible());
     check(`${width}: no external requests`, external.length === 0);
     check(`${width}: no console errors`, errors.length === 0);
     await context.close();

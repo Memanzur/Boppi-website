@@ -5,36 +5,36 @@ import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 const rules = [
   {
     icon: FileSearch,
-    title: "Your data stays yours",
+    title: "Seen in repo, not live",
     body:
-      "Boppi reads AI tool settings, not the contents of your files. Nothing is uploaded unless you choose to share it, and Boppi strips out known secret formats first. Preview any upload with --dry-run, and review exports before you share them.",
+      "Boppi checks what’s in your connected GitHub repos. A tool listed there may never have run.",
   },
   {
     icon: ShieldQuestion,
     title: "A finding is a reason to look",
     body:
-      "Boppi flags access that could be risky and shows you why. A finding isn't proof of an attack, and a clean scan isn't a guarantee of safety.",
+      "A warning alone doesn’t prove an attack. A clean check can’t guarantee that everything is safe.",
   },
   {
     icon: Scale,
     title: "You decide what changes",
     body:
-      "Boppi never changes a permission on its own. Every fix asks first and saves a backup. Backups hold your original settings, secrets included, so keep them somewhere safe.",
+      "Review the proposed edit before opening a fix PR. You choose whether to merge it.",
   },
 ];
 
 const questions = [
   {
     question: "Does Boppi see what my AI actually did?",
-    answer: "A scan starts from your settings and shows what your AI could access. Activity monitoring adds what it actually tried to use, for the AI tools that support it.",
+    answer: "Repo settings show what an AI tool could reach. Observed activity needs separate evidence that the tool actually tried to use that access.",
   },
   {
-    question: "Can Boppi change permissions for me?",
-    answer: "Yes, with your OK. Boppi can remove a connection, narrow which folders an AI can reach, grant temporary access, and roll changes back. Changes go into the AI tool's settings, so a tool that's already running picks them up when it restarts.",
+    question: "What does “Fix all safe ones” do?",
+    answer: "It lets you review eligible fixes together. You still approve the changes and decide what to merge.",
   },
   {
     question: "How do I get started?",
-    answer: "Sign up at app.boppi.io/signup, or run the free scanner with npx @boppi/cli scan. No account is needed for the scanner. You can also open the demo or install the Chrome extension.",
+    answer: "Join the beta, connect GitHub in your browser, and choose your repos. There’s nothing to install.",
   },
 ];
 

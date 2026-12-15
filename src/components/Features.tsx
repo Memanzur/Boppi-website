@@ -5,45 +5,45 @@ import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 const features = [
   {
     icon: ListTree,
-    title: "Find your AI connections",
+    title: "AI coding tools",
     description:
-      "Boppi discovers the AI agents, MCP servers, and tools a team uses, including Claude and Cursor, plus the files, keys, and services they can reach.",
-    category: "Discover",
+      "See which repos have settings for each assistant. Start with the tools your team uses most.",
+    category: "Inventory",
   },
   {
     icon: Route,
-    title: "See where the risk is",
+    title: "MCP servers",
     description:
-      "Reading files is fine. Sending data to the internet is fine. Together, they can leak private data. Boppi spots risky combinations like this and explains why in plain words.",
-    category: "Understand",
+      "An assistant that can read private files and send data to another service could share more than you intended.",
+    category: "Connections",
   },
   {
     icon: Wrench,
-    title: "Fix it in one click",
+    title: "Agent workflows",
     description:
-      "Restrict, change, or revoke what an AI can do with one approved click. Boppi saves a backup first, then checks that the fix took effect.",
-    category: "Control",
+      "A review agent may only need to read your code. Check whether its workflow also lets it change files.",
+    category: "Permissions",
   },
   {
     icon: KeyRound,
-    title: "Just-in-Time access",
+    title: "Leaked keys",
     description:
-      "Give an AI tool access only when it needs it. Someone approves the request, and the access expires on its own.",
-    category: "Grant",
+      "If you find a key in a repo, revoke or rotate it with the provider. Removing it from code alone leaves it usable.",
+    category: "Secrets",
   },
   {
     icon: Activity,
-    title: "Watch for changes",
+    title: "New risks in a PR",
     description:
-      "Boppi keeps an eye out for new connections and permission changes, and flags new risks as they show up.",
-    category: "Monitor",
+      "See when a pull request adds a tool, server, or key while you still have time to ask why.",
+    category: "Review",
   },
   {
     icon: FileSearch,
-    title: "Evidence behind every finding",
+    title: "Possible access",
     description:
-      "Boppi Intelligence shows what it found, how sure it is, and why. No black-box scores, just reasons you can check.",
-    category: "Intelligence",
+      "A setting shows what an agent could reach. It doesn’t prove the agent used that access.",
+    category: "Evidence",
   },
 ];
 
@@ -54,10 +54,9 @@ const Features = () => {
       <div className="max-w-7xl mx-auto">
         <div ref={headerRef} className="reveal text-center mb-12 space-y-4">
           <p className="section-kicker">What Boppi does</p>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.04em]">Useful access can add up to real risk.</h2>
+          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.04em]">What should you check first?</h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Every AI tool you add can reach a little more. Boppi puts it all in one place,
-            so you can see the risk and decide what stays.
+            Boppi ranks findings across repos so you can start with the risks that matter most.
           </p>
         </div>
 

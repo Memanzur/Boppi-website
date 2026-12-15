@@ -4,14 +4,12 @@ import { Card } from "@/components/ui/card";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { LINKS } from "@/lib/links";
 
-const scannerFeatures = [
-  "Works with Claude Desktop, Claude Code, and Cursor",
-  "Finds AI connections and maps what they can reach",
-  "Risk scores with plain-language explanations",
-  "Suggested fixes, ranked by how much risk they remove",
-  "HTML and JSON reports with evidence for every finding",
-  "CI checks with --config and --fail-on",
-  "Open source (Apache-2.0). No account, no telemetry. Nothing is shared unless you choose to share it",
+const betaFeatures = [
+  "Connect GitHub in your browser",
+  "See risks ranked across your repos",
+  "Get plain answers with Simplify",
+  "Preview fixes and open pull requests",
+  "Check new AI connections before merging",
 ];
 
 const teamFeatures = [
@@ -31,29 +29,29 @@ const Pricing = () => {
           <p className="section-kicker">Get started</p>
           <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.04em]">Start free. Bring your whole team.</h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Run the free scanner today. Bring your team into a free workspace when you're ready.
+            Built for founders, small teams, and vibe coders who review their own security.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Card className="p-8 flex flex-col bg-card border-primary/40 relative">
             <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-primary via-secondary to-accent text-xs font-semibold whitespace-nowrap text-background">
-              Open source
+              In your browser
             </div>
 
             <div className="mb-6 pt-4">
-              <h3 className="text-2xl font-bold mb-2">boppi scan</h3>
+              <h3 className="text-2xl font-bold mb-2">Boppi for GitHub</h3>
               <div className="flex flex-wrap items-baseline gap-1 mb-2">
                 <span className="text-5xl font-bold">Free</span>
-                <span className="text-muted-foreground text-sm">Apache-2.0</span>
+                <span className="text-muted-foreground text-sm">beta</span>
               </div>
               <p className="text-sm text-muted-foreground">
-                Version 0.5.0 · scans and one-click fixes.
+                No installation needed.
               </p>
             </div>
 
             <ul className="space-y-3 mb-8 flex-grow">
-              {scannerFeatures.map((feature) => (
+              {betaFeatures.map((feature) => (
                 <li key={feature} className="flex items-start gap-2">
                   <Check className="w-5 h-5 text-success shrink-0 mt-0.5" />
                   <span className="text-sm">{feature}</span>
@@ -65,7 +63,7 @@ const Pricing = () => {
               className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-mono font-semibold"
               asChild
             >
-              <a href="/checkup">Run a free checkup</a>
+              <a href={LINKS.beta}>Sign up for the beta</a>
             </Button>
           </Card>
 
@@ -106,7 +104,7 @@ const Pricing = () => {
         </div>
 
         <div className="mt-12 text-center text-sm text-muted-foreground">
-          <p>The scanner works with no account. The team workspace is a free beta at app.boppi.io. Need enterprise features? Talk to us.</p>
+          <p>The team workspace is a free beta at app.boppi.io. Need enterprise features? Talk to us.</p>
         </div>
       </div>
     </section>

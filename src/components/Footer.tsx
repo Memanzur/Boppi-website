@@ -17,7 +17,7 @@ const Footer = () => {
             </div>
             <div>
               <div className="text-sm font-semibold">Source on GitHub</div>
-              <div className="text-xs text-muted-foreground">Scanner, engine, and tests</div>
+              <div className="text-xs text-muted-foreground">Optional CLI and tests</div>
             </div>
           </a>
           <a
@@ -30,8 +30,8 @@ const Footer = () => {
               <Package className="w-4 h-4 text-primary" />
             </div>
             <div>
-              <div className="text-sm font-semibold">boppi on npm</div>
-              <div className="text-xs text-muted-foreground">npx @boppi/cli scan</div>
+              <div className="text-sm font-semibold">Optional CLI on npm</div>
+              <div className="text-xs text-muted-foreground">Package details</div>
             </div>
           </a>
           <a
@@ -58,7 +58,7 @@ const Footer = () => {
             <span className="text-xl font-semibold tracking-tight">boppi</span>
             </div>
             <p className="text-sm text-muted-foreground">
-              AI security and access control for people and teams. Know what your AI can access. Stay in control.
+              AI coding security for teams without a security team.
             </p>
           </div>
 
@@ -66,7 +66,7 @@ const Footer = () => {
             <h2 className="font-semibold mb-4">Product</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
                             <li><a href={LINKS.extension} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Chrome extension</a></li>
-              <li><a href={LINKS.signup} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Sign up</a></li>
+              <li><a href={LINKS.beta} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Sign up</a></li>
               <li><a href={LINKS.app} className="hover:text-primary transition-colors">Sign in</a></li>
               <li><a href="/#paths" className="hover:text-primary transition-colors">Risk model</a></li>
               <li><a href="/#features" className="hover:text-primary transition-colors">What it tells you</a></li>
@@ -99,11 +99,11 @@ const Footer = () => {
           <div className="flex flex-col md:flex-row md:items-center md:gap-3 text-center md:text-left">
             <p>© 2026 Boppi. Built by Melody in Utah.</p>
             <span className="hidden md:inline opacity-40">·</span>
-            <p className="font-mono text-xs text-muted-foreground">boppi scan {SCAN_VERSION} · October 2026</p>
+            <p className="font-mono text-xs text-muted-foreground">Optional CLI {SCAN_VERSION}</p>
           </div>
           <div className="flex items-center gap-2">
             <Shield className="w-4 h-4 text-success" />
-            <span>Cloud control plane · Sharing is optional</span>
+            <span>GitHub checks in your browser</span>
           </div>
         </div>
       </div>
