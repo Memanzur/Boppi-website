@@ -68,8 +68,6 @@ const Footer = () => {
                             <li><a href={LINKS.extension} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Chrome extension</a></li>
               <li><a href={LINKS.beta} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Sign up</a></li>
               <li><a href={LINKS.app} className="hover:text-primary transition-colors">Sign in</a></li>
-              <li><a href="/#paths" className="hover:text-primary transition-colors">Risk model</a></li>
-              <li><a href="/#features" className="hover:text-primary transition-colors">What it tells you</a></li>
               <li><a href="/#how-it-works" className="hover:text-primary transition-colors">How it works</a></li>
               <li><a href="/#platform" className="hover:text-primary transition-colors">Platform</a></li>
               <li><a href="/#pricing" className="hover:text-primary transition-colors">Get started</a></li>
