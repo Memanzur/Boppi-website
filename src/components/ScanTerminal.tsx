@@ -1,84 +1,40 @@
 import { useEffect, useRef, useState } from "react";
 import { RefreshCcw } from "lucide-react";
-import { SCAN_COMMAND } from "@/lib/links";
+const FILE = ".github/workflows/review.yml";
 
-type Tone = "plain" | "dim" | "head" | "ok" | "crit" | "high" | "fix" | "path";
+type Line = {
+  text: string;
+  tone?: "dim" | "head" | "ok" | "crit" | "high" | "fix";
+  delay?: number;
+  block?: boolean;
+};
 
-type Line = { text: string; tone?: Tone; delay?: number; block?: boolean };
-
-// Illustrative output adapted from the scanner README sample (originally v0.2.0).
-// This is an animation, not a current-version scan or a live device connection.
 const LINES: Line[] = [
-  { text: "BOPPI · Example configuration scan", tone: "head" },
-  { text: "sample data · no scan is running", tone: "dim", delay: 400 },
   { text: "" },
-  { text: "DISCOVERY", tone: "head" },
-  { text: "  ✓ Claude Desktop  ~/Library/Application Support/Claude/claude_desktop_config.json  4 servers", tone: "ok" },
-  { text: "  ✓ Claude Code     ~/.claude.json  0 servers", tone: "ok" },
-  { text: "  · Claude Code     ~/.mcp.json  not found", tone: "dim" },
-  { text: "  ✓ Cursor          ~/.cursor/mcp.json  1 server", tone: "ok", delay: 500 },
+  { text: "WORKFLOW", tone: "head" },
+  { text: "  ✓ Review agent", tone: "ok", delay: 350 },
+  { text: "  ! Can write to the repo", tone: "high", delay: 400 },
   { text: "" },
-  { text: "INVENTORY  3 agents · 5 MCP servers · 3 exposure paths (2 critical) · 3 findings (2 critical)", tone: "head", delay: 500 },
+  { text: "SIMPLIFY", tone: "head" },
+  { text: "  To summarize code, this agent only needs to read it.", delay: 450 },
   { text: "" },
-  { text: "AGENTS (3)", tone: "head" },
-  { text: "  Claude Desktop    100/100 critical   4 servers   CRIT Potential credential exposure path", tone: "crit" },
-  { text: "  Cursor            6/100 low          1 server    none" },
-  { text: "  Claude Code       0/100 low          0 servers   none", delay: 400 },
-  { text: "" },
-  { text: "MCP SERVERS (5)", tone: "head" },
-  { text: "  filesystem · Claude Desktop · capabilities: filesystem_access" },
-  { text: "  fetch · Claude Desktop · capabilities: network_access, untrusted_external_content" },
-  { text: "  desktop-commander · Claude Desktop · capabilities: shell_access" },
-  { text: "  1password · Claude Desktop · capabilities: credential_access" },
-  { text: "  puppeteer · Cursor · capabilities: browser_automation, untrusted_external_content, network_access", delay: 400 },
-  { text: "" },
-  { text: "COVERAGE", tone: "head" },
-  { text: "  Established: 3 agents, 5 MCP servers, and 3 configuration files examined.", tone: "ok" },
-  { text: "  Not established: runtime behavior, activity that did not appear in configuration, or access not evidenced by the scanned metadata.", tone: "dim", delay: 500 },
-  { text: "" },
-  { text: "EXPOSURE PATHS (3)", tone: "head" },
-  { text: "  CRIT  Potential credential exposure path  [EP-B · confidence 0.7]", tone: "crit" },
-  { text: "     Claude Desktop -> 1password -> access credentials -> desktop-commander (shell_access) -> run shell commands -> fetch (network_access) -> call external api", tone: "path" },
-  { text: "     why: Credential references combined with execution and network access create a potential path for credential material to leave the environment.", tone: "dim", delay: 500 },
-  { text: "" },
-  { text: "  CRIT  Potential data exfiltration path  [EP-A · confidence 0.7]", tone: "crit" },
-  { text: "     Claude Desktop -> filesystem (filesystem_access) -> read files -> fetch (network_access) -> call external api -> External destination", tone: "path" },
-  { text: "     why: If this agent were compromised or misdirected, data it can read could potentially reach an untrusted external destination.", tone: "dim", delay: 500 },
-  { text: "" },
-  { text: "  HIGH  Potential privilege path  [EP-E · confidence 0.7]", tone: "high" },
-  { text: "     Claude Desktop -> fetch (untrusted_external_content) -> untrusted external content -> desktop-commander (shell_access) -> run shell commands", tone: "path" },
-  { text: "     why: Instructions hidden in untrusted content could potentially influence an agent with privileged capabilities.", tone: "dim", delay: 700 },
-  { text: "" },
-  { text: "PROPOSED CHANGE  simulated removal in the model, not an applied fix", tone: "fix", block: true },
-  { text: "  ▸ Fix: Remove the \"fetch\" entry from Claude Desktop's MCP configuration. Rescan afterward to verify the change landed.", tone: "plain", block: true },
-  { text: "    edit: remove the \"fetch\" entry from ~/Library/Application Support/Claude/claude_desktop_config.json", tone: "dim", block: true },
-  { text: "    model predicts 3 of 3 paths removed · rescan after editing to verify", tone: "fix", block: true, delay: 600 },
-  { text: "" },
-  { text: "NEXT STEPS", tone: "head" },
-  { text: "  1. Review the tradeoff before changing configuration. Then run boppi verify boppi-scan.json; incomplete evidence stays unresolved." },
-  { text: "  2. boppi scan --html boppi-report.html writes a shareable report with the evidence for every claim." },
-  { text: "  3. Optional cloud history: preview with npx @boppi/cli push --dry-run. Real uploads need a consented collector and a compatible workspace release.", delay: 500 },
-  { text: "" },
-  { text: "SAMPLE SOURCES  Illustrative configuration files; this animation reads nothing:", tone: "head" },
-  { text: "  - ~/Library/Application Support/Claude/claude_desktop_config.json", tone: "dim" },
-  { text: "  - ~/.claude.json", tone: "dim" },
-  { text: "  - ~/.cursor/mcp.json", tone: "dim" },
-  { text: "  Known secret shapes are redacted, environment variable values are excluded from scan records, and recognized paths become fingerprints. Review an export before sharing it.", tone: "dim" },
+  { text: "FIX PREVIEW", tone: "fix" },
+  { text: "  permissions:", block: true },
+  { text: "    - contents: write", tone: "crit", block: true, delay: 300 },
+  { text: "    + contents: read", tone: "ok", block: true },
 ];
 
-const TONE_CLASS: Record<Tone, string> = {
-  plain: "text-foreground/90",
+const TONE_CLASS: Record<NonNullable<Line["tone"]>, string> = {
   dim: "text-muted-foreground",
   head: "text-secondary font-semibold",
   ok: "text-success",
   crit: "text-red-300",
   high: "text-amber-300",
   fix: "text-accent font-semibold",
-  path: "text-primary",
 };
 
 const LINE_DELAY = 70;
-const TYPE_DELAY = 55;
+const TYPE_DELAY = 32;
 
 const ScanTerminal = () => {
   const [typed, setTyped] = useState(0);
@@ -89,6 +45,11 @@ const ScanTerminal = () => {
   useEffect(() => {
     setTyped(0);
     setCount(0);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTyped(FILE.length);
+      setCount(LINES.length);
+      return;
+    }
     let cancelled = false;
     let t = 0;
     let i = 0;
@@ -97,7 +58,7 @@ const ScanTerminal = () => {
       if (cancelled) return;
       t += 1;
       setTyped(t);
-      if (t < SCAN_COMMAND.length) {
+      if (t < FILE.length) {
         setTimeout(typeNext, TYPE_DELAY);
       } else {
         setTimeout(step, 500);
@@ -140,7 +101,7 @@ const ScanTerminal = () => {
             <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
             <span className="w-3 h-3 rounded-full bg-[#28c840]" />
           </div>
-          <span className="text-[11px] font-mono text-muted-foreground tracking-wide">Example scan · sample data</span>
+          <span className="text-[11px] font-mono text-muted-foreground tracking-wide">Example finding</span>
           <button
             type="button"
             onClick={() => setRun((r) => r + 1)}
@@ -153,14 +114,14 @@ const ScanTerminal = () => {
 
         <div
           ref={bodyRef}
-          className="font-mono text-[12px] md:text-[12.5px] leading-[1.55] p-4 md:p-5 h-[460px] md:h-[540px] overflow-y-auto scroll-smooth"
+          className="font-mono text-xs md:text-sm !leading-[1.65] p-4 md:p-7 h-[350px] md:h-[380px] overflow-y-auto scroll-smooth"
           aria-live="polite"
         >
           <div className="text-foreground mb-2">
             <span className="text-accent select-none">➜ </span>
             <span className="text-secondary select-none">~ </span>
-            {SCAN_COMMAND.slice(0, typed)}
-            {!finished && typed < SCAN_COMMAND.length && (
+            {FILE.slice(0, typed)}
+            {!finished && typed < FILE.length && (
               <span className="inline-block w-[7px] h-[14px] bg-foreground/80 align-middle ml-px animate-boppi-caret" />
             )}
           </div>
@@ -170,7 +131,7 @@ const ScanTerminal = () => {
             return (
               <div
                 key={`${run}-${i}`}
-                className={`whitespace-pre-wrap [overflow-wrap:anywhere] animate-boppi-pop ${TONE_CLASS[line.tone ?? "plain"]} ${
+                className={`whitespace-pre-wrap [overflow-wrap:anywhere] animate-boppi-pop ${TONE_CLASS[line.tone ?? "dim"]} ${
                   line.block ? "bg-accent/[0.07] border-l-2 border-accent/60 -mx-2 px-2" : ""
                 }`}
                 style={{ paddingLeft: `calc(${indent}ch + ${line.block ? "0.5rem" : "0px"})`, textIndent: 0 }}
@@ -180,7 +141,7 @@ const ScanTerminal = () => {
             );
           })}
 
-          {!finished && typed >= SCAN_COMMAND.length && (
+          {!finished && typed >= FILE.length && (
             <span className="inline-block w-[7px] h-[14px] bg-foreground/80 align-middle animate-boppi-caret" />
           )}
           {finished && (

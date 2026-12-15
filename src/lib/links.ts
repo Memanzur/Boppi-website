@@ -6,6 +6,7 @@ export const LINKS = {
   npm: "https://www.npmjs.com/package/@boppi/cli",
   issues: "https://github.com/Memanzur/boppi-scan/issues",
   app: "https://app.boppi.io",
+  beta: "https://beta.boppi.io",
   signup: "https://app.boppi.io/signup",
   extension: "https://chromewebstore.google.com/detail/pnfpbhjhmpfmkjdjpdbkapaibjmpmkld",
   earlyAccess: "mailto:boppii.ioo@gmail.com?subject=Boppi%20early%20access",

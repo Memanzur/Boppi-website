@@ -1,8 +1,8 @@
-import { LINKS, SCAN_VERSION } from "./lib/links";
+import { LINKS } from "./lib/links";
 
 export const ORIGIN = "https://boppi.io";
 export const OG_IMAGE = `${ORIGIN}/og-image.png`;
-export const OG_ALT = "Boppi, AI agent security scanner";
+export const OG_ALT = "Boppi, AI coding security";
 
 export type PageSeo = {
   title: string;
@@ -13,9 +13,9 @@ export type PageSeo = {
 
 const pages: Record<string, PageSeo> = {
   "/": {
-    title: "Boppi | AI agent security scanner for MCP servers",
+    title: "Boppi | AI coding security for teams without a security team",
     description:
-      "Boppi is a cloud security control plane for AI coding-assistant access. See which AI tools a team uses, including Claude, Cursor, and MCP servers, and what each can reach.",
+      "Connect GitHub in your browser. Find AI tools, MCP servers, leaked keys, and risky agent workflows across repos. Preview fixes and open pull requests.",
     path: "/",
     index: true,
   },
@@ -114,7 +114,6 @@ export function headBlock(pathname: string) {
 
 /** Stable JSON-LD graph. The CSP script hash is the SHA-256 of this exact string. */
 export function jsonLd() {
-  const version = SCAN_VERSION.replace(/^v/, "");
   return JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
@@ -136,21 +135,17 @@ export function jsonLd() {
         "@id": `${ORIGIN}/#website`,
         name: "Boppi",
         url: `${ORIGIN}/`,
-        description: "Boppi is a cloud security control plane for AI coding-assistant access.",
+        description: pages["/"].description,
         publisher: { "@id": `${ORIGIN}/#organization` },
       },
       {
         "@type": "SoftwareApplication",
         "@id": `${ORIGIN}/#software`,
-        name: "Boppi CLI",
-        alternateName: "@boppi/cli",
+        name: "Boppi",
         url: `${ORIGIN}/`,
-        description:
-          "Cloud security control plane and CLI for AI coding-assistant access. Shows which AI tools a team uses, including Claude, Cursor, and MCP servers, and what each can reach. Start with npx @boppi/cli scan.",
+        description: pages["/"].description,
         applicationCategory: "SecurityApplication",
-        operatingSystem: "macOS",
-        softwareVersion: version,
-        downloadUrl: LINKS.npm,
+        operatingSystem: "Web browser",
         offers: {
           "@type": "Offer",
           price: "0",

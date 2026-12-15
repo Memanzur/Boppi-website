@@ -1,57 +1,50 @@
+import { Github, FileSearch, GitPullRequest } from "lucide-react";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const steps = [
   {
-    title: "See the access",
-    description:
-      "Boppi finds your AI agents, MCP servers, and tools, and lists what each one can reach.",
+    title: "Connect GitHub",
+    body: "Choose which repos to check. There’s nothing to install.",
+    icon: Github,
+    tone: "bg-primary/15 text-primary border-primary/30",
   },
   {
-    title: "Understand the risk",
-    description:
-      "It connects the dots between access and risk, and shows you what matters most first.",
+    title: "Review the top risk",
+    body: "See the file behind a finding. Use Simplify for a plain language explanation.",
+    icon: FileSearch,
+    tone: "bg-secondary/15 text-secondary border-secondary/30",
   },
   {
-    title: "Control permissions",
-    description:
-      "Restrict, grant, or revoke access with one approved click. Need access for a short time? Grant it Just-in-Time and it expires on its own.",
-  },
-  {
-    title: "Verify the change",
-    description:
-      "Boppi rescans to confirm the change took effect. Changed your mind? Roll it back.",
-  },
-  {
-    title: "Monitor access",
-    description:
-      "Boppi watches for new connections and permission changes, so new risks don't slip by.",
+    title: "Preview a fix",
+    body: "Review the edit before opening a pull request. You decide what to merge.",
+    icon: GitPullRequest,
+    tone: "bg-accent/15 text-accent border-accent/30",
   },
 ];
 
 const HowItWorks = () => {
   const headerRef = useScrollReveal<HTMLDivElement>();
   return (
-    <section id="how-it-works" className="py-16 px-6 bg-card/30">
+    <section id="how-it-works" className="py-20 md:py-24 px-6 border-t border-border/40">
       <div className="max-w-6xl mx-auto">
-        <div ref={headerRef} className="reveal mb-14 max-w-2xl">
+        <div ref={headerRef} className="reveal mb-14 text-center">
           <p className="section-kicker">How it works</p>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.04em] leading-[1.05] [text-wrap:balance]">From access to action.</h2>
-          <p className="mt-4 text-xl text-muted-foreground">
-            See it, understand it, fix it, confirm it, and keep watching. Five steps,
-            plain answers at every one.
-          </p>
+          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.04em] leading-[1.05] [text-wrap:balance]">From GitHub to your first fix.</h2>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-12">
-          {steps.map((step, index) => (
-            <div key={step.title} className="relative">
-              <div className="font-mono text-sm text-primary leading-none mb-5 select-none">
-                {String(index + 1).padStart(2, "0")}
+        <div className="relative grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div className="hidden md:block absolute left-[16.667%] right-[16.667%] top-7 h-px bg-gradient-to-r from-primary/50 via-secondary/50 to-border" aria-hidden="true" />
+          {steps.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.title} className="relative text-center">
+                <div className={`relative z-10 mx-auto w-14 h-14 rounded-2xl border flex items-center justify-center shadow-lg shadow-background/40 ${item.tone}`}>
+                  <Icon className="w-6 h-6" />
+                </div>
+                <h3 className="font-semibold text-lg mt-3">{item.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed mt-3">{item.body}</p>
               </div>
-              <h3 className="text-lg font-semibold mb-2 leading-snug">{step.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

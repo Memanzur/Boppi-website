@@ -1,10 +1,6 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import Products from "@/components/Products";
-import DiscoveryMarquee from "@/components/DiscoveryMarquee";
-import Features from "@/components/Features";
 import HowItWorks from "@/components/HowItWorks";
-import ExposurePaths from "@/components/ExposurePaths";
 import Platform from "@/components/Platform";
 import Pricing from "@/components/Pricing";
 import Honesty from "@/components/Honesty";
@@ -19,11 +15,7 @@ const Index = () => {
         <Nav />
         <main id="main">
           <Hero />
-          <Products />
-          <DiscoveryMarquee />
-          <Features />
           <HowItWorks />
-          <ExposurePaths />
           <Platform />
           <Pricing />
           <Honesty />

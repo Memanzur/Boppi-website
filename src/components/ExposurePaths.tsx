@@ -3,12 +3,12 @@ import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 type Severity = "critical" | "high";
 
 const TEMPLATES: { id: string; name: string; chain: string; severity: Severity }[] = [
-  { id: "EP-A", name: "Data exfiltration", chain: "readable data reaches an external destination", severity: "critical" },
-  { id: "EP-B", name: "Credential exposure", chain: "credential access reaches execution and the network", severity: "critical" },
-  { id: "EP-C", name: "Software supply chain", chain: "source modification reaches production", severity: "critical" },
-  { id: "EP-D", name: "Unverified server", chain: "sensitive-data access is modeled through a server with insufficient trust evidence", severity: "high" },
-  { id: "EP-E", name: "Privilege", chain: "untrusted content reaches shell, code, or destructive file tools", severity: "high" },
-  { id: "EP-F", name: "Impersonation", chain: "untrusted content reaches email or messaging", severity: "high" },
+  { id: "EP-A", name: "Data exfiltration", chain: "An agent could send private files to an outside service.", severity: "critical" },
+  { id: "EP-B", name: "Credential exposure", chain: "A script could read an API key and send it elsewhere.", severity: "critical" },
+  { id: "EP-C", name: "Software supply chain", chain: "An agent could change code that ships to customers.", severity: "critical" },
+  { id: "EP-D", name: "Unverified server", chain: "An unfamiliar MCP server could read sensitive files.", severity: "high" },
+  { id: "EP-E", name: "Privilege", chain: "Instructions in an issue could prompt an agent to run commands.", severity: "high" },
+  { id: "EP-F", name: "Impersonation", chain: "An agent could send messages from your account.", severity: "high" },
 ];
 
 const SEVERITY_CLASS: Record<Severity, string> = {
@@ -23,11 +23,9 @@ const ExposurePaths = () => {
       <div className="max-w-5xl mx-auto">
         <div ref={headerRef} className="reveal text-center mb-10 space-y-3">
           <p className="section-kicker">Under the hood</p>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.04em]">How Boppi spots risk.</h2>
+          <h2 className="text-4xl md:text-5xl font-semibold tracking-[-0.04em]">What could happen if permissions overlap?</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Some access is only dangerous in combination. Boppi looks for these chains,
-            called exposure paths. Here are the six it checks for. A match means
-            "take a look," not "you've been hacked."
+            These examples show what an agent could do with the right combination of permissions. They describe possibilities, not observed events.
           </p>
         </div>
 
@@ -50,8 +48,7 @@ const ExposurePaths = () => {
         </div>
 
         <p className="mt-6 text-center text-sm text-muted-foreground max-w-2xl mx-auto">
-          Boppi also runs seven checks on each agent, including one for broad file access given
-          to a vendor with an unclear policy on training AI with your data.
+          When you review a workflow, ask which permissions the agent actually needs.
         </p>
       </div>
     </section>
