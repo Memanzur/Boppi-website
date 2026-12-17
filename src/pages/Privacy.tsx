@@ -69,7 +69,7 @@ export default function Privacy() {
             <section>
               <H2>3. The control plane, if your team uses it</H2>
               <P>
-                An older beta is hosted at app.boppi.io. Successful public onboarding and parity with the current development build remain unverified. The Cloud implementation stores the following data when these workflows are used:
+                The beta is hosted at beta.boppi.io. Successful public onboarding and parity with the current development build remain unverified. The Cloud implementation stores the following data when these workflows are used:
               </P>
               <UL
                 items={[

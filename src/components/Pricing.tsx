@@ -72,7 +72,7 @@ const Pricing = () => {
               <h3 className="text-2xl font-bold mb-2">Boppi Cloud & Control</h3>
               <div className="flex flex-wrap items-baseline gap-1 mb-2">
                 <span className="text-5xl font-bold">Free beta</span>
-                <span className="text-muted-foreground text-sm">at app.boppi.io</span>
+                <span className="text-muted-foreground text-sm">at beta.boppi.io</span>
               </div>
               <p className="text-sm text-muted-foreground">
                 For teams and enterprises that need shared visibility, approvals, and control over AI access.
@@ -104,7 +104,7 @@ const Pricing = () => {
         </div>
 
         <div className="mt-12 text-center text-sm text-muted-foreground">
-          <p>The team workspace is a free beta at app.boppi.io. Need enterprise features? Talk to us.</p>
+          <p>The team workspace is a free beta at beta.boppi.io. Need enterprise features? Talk to us.</p>
         </div>
       </div>
     </section>
