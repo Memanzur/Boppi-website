@@ -22,7 +22,7 @@ const pages: Record<string, PageSeo> = {
   "/checkup": {
     title: "Boppi checkup | Free AI access audit",
     description:
-      "Free Boppi AI access checkup. No account required. Use npx @boppi/cli scan, the demo, or sign up at app.boppi.io.",
+      "Free Boppi AI access checkup. No account required. Use npx @boppi/cli scan, the demo, or sign up at beta.boppi.io.",
     path: "/checkup",
     index: true,
   },
